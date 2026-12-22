@@ -32,11 +32,11 @@
         "console": "integratedTerminal",
         "args": [
           "-t",
-          "series",
-          "-o",
-          "/mnt/nfs/series/eng"
+          "rename",
+          "-l",
+          "deu"
         ],
-        "cwd": "/mnt/nfs/qbittorrent/Downloads/TV - Eng/Derry.Girls.S02.REPACK.1080p.ALL4.WEB-DL.AAC2.0.H.264-TEiLiFiS"
+        "cwd": "/mnt/nfs/series/children/Die Sendung mit der Maus (1971)"
       },
       {
         "name": "Generate Schema",

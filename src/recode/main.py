@@ -851,7 +851,16 @@ def main():
                         )
                         if old != new:
                             print(f"Moving {Color.YELLOW}{old}{Style.RESET_ALL} to {Color.MAGENTA}{new}{Style.RESET_ALL}")
-                            shutil.move(old, new)
+                            done = False
+                            while not done:
+                                try:
+                                    shutil.move(old, new)
+                                    done = True
+                                except OSError as e:
+                                    if e.errno == 36:
+                                        new = new[:-1]
+                                    else:
+                                        done = True
             else:
                 season, name, _ = get_episode(series, dire, seriesobj)
                 if name is not None and season is not None:
@@ -872,7 +881,9 @@ def main():
         series = os.path.basename(folder)
         logger.info("Change season type info", extra={"folder": folder, "series": series})
         parentfolder = os.path.realpath(folder).removesuffix(f"/{series}")
-        currseriesobj, destseriesobj, seriesname, year = change_season_type(series, apitokens["thetvdb"], lang=infolang, searchstring=args.searchstring)
+        currseriesobj, destseriesobj, seriesname, year = change_season_type(
+            series, apitokens["thetvdb"], lang=infolang, searchstring=args.searchstring
+        )
         if currseriesobj is None or destseriesobj is None:
             logger.error("Failed to retrieve series info for season type change", extra={"series": series})
             return
